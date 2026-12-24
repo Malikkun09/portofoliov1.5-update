@@ -6,7 +6,11 @@ import clsx from 'clsx';
 import gsap from 'gsap';
 import styles from '@src/components/animationComponents/buttonLink/buttonLink.module.scss';
 
-function ButtonLink({ href, label, target = false, compact = false }) {
+function isNativeLink(href = '') {
+  return /^(https?:|mailto:|tel:)/i.test(href);
+}
+
+function ButtonLink({ href, label, target = false, compact = false, variant = 'default', className = undefined }) {
   const buttonRef = useRef(null);
   const spanRef = useRef(null);
   const relsRef = useRef({ relX: 0, relY: 0 });
@@ -44,13 +48,46 @@ function ButtonLink({ href, label, target = false, compact = false }) {
     });
   }, []);
 
+  const linkClassName = clsx('p-xs', styles.btnPosnawr, compact && styles.compact, variant === 'dark' && styles.dark, className);
+  const innerContent = (
+    <>
+      <span className={clsx('p-x', styles.labelClassic)}>{label}</span>
+      <Arrow className={styles.arrowClassic} />
+      <span className={styles.ball} ref={spanRef} />
+    </>
+  );
+
+  if (isNativeLink(href)) {
+    const isMailOrTel = /^(mailto:|tel:)/i.test(href);
+    return (
+      <a
+        ref={buttonRef}
+        href={href}
+        target={target && !isMailOrTel ? '_blank' : undefined}
+        rel={target && !isMailOrTel ? 'noopener noreferrer' : undefined}
+        aria-label={label}
+        className={linkClassName}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+      >
+        {innerContent}
+      </a>
+    );
+  }
+
   return (
-    <Link target={target ? '_blank' : undefined} rel={target ? 'noopener noreferrer' : undefined} aria-label={label} scroll={false} href={href}>
-      <button type="button" aria-label={label} ref={buttonRef} className={clsx('p-xs', styles.btnPosnawr, compact && styles.compact)} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
-        <span className={clsx('p-x', styles.labelClassic)}>{label}</span>
-        <Arrow className={styles.arrowClassic} />
-        <span className={styles.ball} ref={spanRef} />
-      </button>
+    <Link
+      ref={buttonRef}
+      target={target ? '_blank' : undefined}
+      rel={target ? 'noopener noreferrer' : undefined}
+      aria-label={label}
+      scroll={false}
+      href={href}
+      className={linkClassName}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+    >
+      {innerContent}
     </Link>
   );
 }

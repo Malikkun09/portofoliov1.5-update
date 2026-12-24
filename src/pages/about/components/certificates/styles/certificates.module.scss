@@ -1,0 +1,153 @@
+@import '@src/styles/functions';
+
+.root {
+  position: relative;
+  width: 100%;
+  background-color: var(--white);
+  color: var(--black);
+  padding-top: calc(var(--layout-columns-gap) * 3);
+  padding-bottom: calc(var(--layout-columns-gap) * 4);
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-bottom: calc(var(--layout-columns-gap) * 2);
+    border-bottom: 1px solid rgba(40, 40, 43, 0.14);
+  }
+
+  .title {
+    margin: 0;
+  }
+
+  .lead {
+    margin: 0;
+    max-width: 50ch;
+    opacity: 0.78;
+  }
+
+  .groups {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--layout-columns-gap) * 2.5);
+    padding-top: calc(var(--layout-columns-gap) * 2);
+  }
+
+  .groupBlock {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 11fr);
+    gap: calc(var(--layout-columns-gap) * 1.5);
+    padding-bottom: calc(var(--layout-columns-gap) * 2);
+    border-bottom: 1px solid rgba(40, 40, 43, 0.1);
+
+    &:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      gap: var(--layout-columns-gap);
+    }
+  }
+
+  .groupInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .groupIndex {
+    opacity: 0.55;
+    letter-spacing: 0.1em;
+  }
+
+  .groupTitle {
+    margin: 0;
+  }
+
+  .groupDesc {
+    margin: 0;
+    opacity: 0.76;
+    max-width: 36ch;
+  }
+
+  .itemList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .itemCard {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding: 1.1rem 1.3rem;
+    border-radius: calc(var(--layout-columns-gap) * 0.5);
+    background: var(--accentColor);
+    border: 1px solid rgba(40, 40, 43, 0.12);
+
+    @include mobile {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 0.95rem 1rem;
+    }
+  }
+
+  .itemMain {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .itemTitle {
+    margin: 0;
+  }
+
+  .itemIssuer {
+    margin: 0;
+    opacity: 0.76;
+  }
+
+  .itemMeta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+
+  .itemYear {
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(40, 40, 43, 0.08);
+  }
+
+  .credentialLink {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: var(--black);
+    color: var(--white);
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.85;
+    }
+  }
+
+  .credentialMuted {
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    border: 1px dashed rgba(40, 40, 43, 0.28);
+    opacity: 0.75;
+  }
+}

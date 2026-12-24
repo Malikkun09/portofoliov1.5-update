@@ -3,29 +3,55 @@
 .btnPosnawr {
   position: relative;
   overflow: hidden;
+  display: inline-flex;
+  width: max-content;
+  min-height: 36px;
   height: 2.5vw;
   padding: 0 1.25vw 0 1.25vw;
   border-radius: 9vw;
   text-decoration: none;
   background-color: var(--accentColor);
-  display: flex;
+  color: var(--black);
   gap: calc(var(--layout-columns-gap) / 2);
   align-items: center;
   justify-content: center;
+  white-space: nowrap;
   box-shadow:
     0 0.32vw 0.52vw #0000000a,
     0 0.12vw 0.22vw #0000000a;
   @include mobile {
-    height: 9vw;
-    padding: 0 4vw 0 4vw;
+    min-height: 40px;
+    height: 9.5vw;
+    padding: 0 4.5vw 0 4.5vw;
   }
 
   &.compact {
-    height: 2.1vw;
-    padding: 0 1.1vw;
+    min-height: 34px;
+    height: 2.2vw;
+    padding: 0 1.15vw;
     @include mobile {
-      height: 8vw;
-      padding: 0 3.2vw;
+      min-height: 38px;
+      height: 8.5vw;
+      padding: 0 3.6vw;
+    }
+  }
+
+  &.dark {
+    background-color: var(--black);
+    color: var(--white);
+    .arrowClassic {
+      fill: var(--white);
+      stroke: var(--white);
+    }
+    &:hover {
+      color: var(--black);
+      .labelClassic {
+        color: var(--black);
+      }
+      .arrowClassic {
+        fill: var(--black);
+        stroke: var(--black);
+      }
     }
   }
   &:hover {

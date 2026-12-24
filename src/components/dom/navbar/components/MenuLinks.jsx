@@ -82,7 +82,8 @@ function MenuLinks() {
 
     setTimeout(() => {
       const mainElement = document.querySelector('main');
-      if (mainElement) {
+      const contactEl = document.getElementById('contact');
+      if (mainElement && lenis) {
         const mainHeight = mainElement.scrollHeight;
         lenis.scrollTo(mainHeight, {
           duration: 1.5,
@@ -92,21 +93,26 @@ function MenuLinks() {
             lenis.start();
           },
         });
+      } else if (contactEl) {
+        contactEl.scrollIntoView({ behavior: 'smooth' });
       }
     }, 850);
   };
 
-  const renderMenuLinks = (links, refs, pathname) =>
-    links.map((link, index) => (
-      <div
-        ref={(el) => {
-          menuLinksItemsRef.current[index + 1] = el;
-        }}
-        key={link.title}
-        className={clsx(styles.menuListItem, pathname === link.href && styles.menuListItemActive)}
-      >
+  let itemRefIndex = 0;
+  const assignItemRef = () => {
+    const currentIndex = itemRefIndex;
+    itemRefIndex += 1;
+    return (el) => {
+      menuLinksItemsRef.current[currentIndex] = el;
+    };
+  };
+
+  const renderMenuLinks = (links, pathname) =>
+    links.map((link) => (
+      <div ref={assignItemRef()} key={link.title} className={clsx(styles.menuListItem, pathname === link.href && styles.menuListItemActive)}>
         {link.href !== undefined ? (
-          <Link aria-label={`Go ${link.title}`} scroll={false} href={link.href}>
+          <Link aria-label={`Go to ${link.title}`} scroll={false} href={link.href}>
             <span>{link.title}</span>
           </Link>
         ) : (
@@ -128,31 +134,15 @@ function MenuLinks() {
     ));
 
   return (
-    <nav id="menu" ref={menuRef} className={styles.menu}>
+    <nav id="menu" ref={menuRef} className={styles.menu} aria-label="Site menu">
       <div className={clsx(styles.menuWrapper, 'layout-block-inner')}>
-        <div
-          ref={(el) => {
-            menuLinksItemsRef.current[0] = el;
-          }}
-          className={styles.menuList}
-        >
-          {renderMenuLinks(menuLinks, menuLinksItemsRef, router.pathname)}
+        <div ref={assignItemRef()} className={styles.menuList}>
+          {renderMenuLinks(menuLinks, router.pathname)}
         </div>
-        <div
-          ref={(el) => {
-            menuLinksItemsRef.current[menuLinks.length + 2] = el;
-          }}
-          className={styles.menuList}
-        >
-          {projectsLinks.map((link, index) => (
-            <div
-              ref={(el) => {
-                menuLinksItemsRef.current[menuLinks.length + index + 2] = el;
-              }}
-              key={link.title}
-              className={styles.menuListItem}
-            >
-              <Link aria-label={`Go ${link.title}`} scroll={false} href={link.href}>
+        <div ref={assignItemRef()} className={styles.menuList}>
+          {projectsLinks.map((link) => (
+            <div ref={assignItemRef()} key={link.title} className={styles.menuListItem}>
+              <Link aria-label={`View ${link.title}`} scroll={false} href={link.href}>
                 <span className={styles.menuLinkText}>
                   <span>{link.title}</span>
                   {link.isNew ? <ProjectNewBadge /> : null}
@@ -161,53 +151,37 @@ function MenuLinks() {
             </div>
           ))}
         </div>
-        <div
-          ref={(el) => {
-            menuLinksItemsRef.current[menuLinks.length + projectsLinks.length + 3] = el;
-          }}
-          className={styles.menuList}
-        >
-          <div
-            role="presentation"
-            ref={(el) => {
-              menuLinksItemsRef.current[menuLinks.length + projectsLinks.length + 3] = el;
-            }}
-            className={styles.menuListItem}
-          >
-            <Link aria-label="Get in touch" scroll={false} href={profile.contactHref} target="_blank" rel="noopener noreferrer">
-              <span>GET IN TOUCH</span>
-            </Link>
+        <div ref={assignItemRef()} className={styles.menuList}>
+          <div ref={assignItemRef()} className={styles.menuListItem}>
+            <a aria-label={`Chat on WhatsApp ${profile.whatsappNumber}`} href={profile.whatsappHref} target="_blank" rel="noopener noreferrer">
+              <span>WhatsApp · {profile.whatsappNumber}</span>
+            </a>
+          </div>
+          <div ref={assignItemRef()} className={styles.menuListItem}>
+            <a aria-label={`Email ${profile.email}`} href={profile.emailHref}>
+              <span>{profile.email}</span>
+            </a>
           </div>
         </div>
-        <div
-          ref={(el) => {
-            menuLinksItemsRef.current[menuLinks.length + projectsLinks.length + 4] = el;
-          }}
-          className={styles.menuList}
-        >
-          {footerLinks.map((link, index) => (
-            <div
-              ref={(el) => {
-                menuLinksItemsRef.current[menuLinks.length + projectsLinks.length + index + 4] = el;
-              }}
-              key={link.title}
-              className={styles.menuListItem}
-            >
-              <Link aria-label={`Find me on ${link.title}`} target="_blank" rel="noopener noreferrer" scroll={false} href={link.href}>
+        <div ref={assignItemRef()} className={styles.menuList}>
+          {footerLinks.map((link) => (
+            <div ref={assignItemRef()} key={link.title} className={styles.menuListItem}>
+              <a aria-label={`Find me on ${link.title}`} target="_blank" rel="noopener noreferrer" href={link.href}>
                 <span>{link.title}</span>
-              </Link>
+              </a>
             </div>
           ))}
         </div>
         <button
           type="button"
+          aria-label="Close menu"
           onClick={() => {
             setIsMenuOpen(false);
-            lenis.start();
+            lenis?.start();
           }}
           className={styles.menuClose}
         >
-          <p>&#10005;</p>
+          <span aria-hidden="true">&#10005;</span>
         </button>
       </div>
     </nav>

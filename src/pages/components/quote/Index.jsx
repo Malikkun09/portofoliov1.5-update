@@ -13,13 +13,13 @@ function Quote() {
 
   return (
     <section ref={rootRef} className={clsx(styles.root, 'layout-block-inner')}>
-      <h3 ref={textRef} className={clsx(styles.text, 'h3')}>
+      <blockquote ref={textRef} className={clsx(styles.text, 'h3')}>
         {!isLoading && (
           <TextOpacity textRef={textRef.current} trigger={rootRef.current}>
             When starting a new project, it&apos;s crucial to choose the appropriate tools. I learn by building — picking the stack that fits the problem, then shipping it.
           </TextOpacity>
         )}
-      </h3>
+      </blockquote>
     </section>
   );
 }

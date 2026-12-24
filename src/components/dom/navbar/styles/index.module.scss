@@ -27,6 +27,13 @@
 
     > a {
       pointer-events: all;
+      width: fit-content;
+    }
+
+    .brandLink {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
     }
 
     .pageNav {
@@ -36,11 +43,23 @@
       align-items: center;
       gap: 1.5vw;
 
-      a {
-        font-size: 0.85vw;
+      a,
+      .navButton {
+        font-size: clamp(13px, 0.88vw, 16px);
         letter-spacing: 0.03em;
         text-decoration: none;
         color: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+        font-family: inherit;
+        font-weight: 550;
+        cursor: pointer;
+
+        &:hover {
+          text-decoration: underline;
+          text-underline-offset: 0.28em;
+        }
       }
 
       .active {

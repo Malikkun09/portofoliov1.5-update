@@ -42,7 +42,7 @@ function About() {
 
   const renderImageContainer = () => (
     <div className={styles.imageContainer}>
-      <Image priority src="/giats/front.webp" sizes="100%" fill alt="Muhammad Malik Fajar" style={{ objectFit: 'cover' }} />
+      <Image priority src="/giats/front.webp" sizes="(max-width: 812px) 92vw, 48vw" fill alt="Portrait of Muhammad Malik Fajar" style={{ objectFit: 'cover' }} />
     </div>
   );
 
@@ -50,8 +50,8 @@ function About() {
     <section ref={rootRef} className={styles.root}>
       <div className={clsx(styles.nameContainer, 'layout-block-inner')}>
         <AppearTitle>
-          <h1 className={clsx('h1', 'medium')}>Hey, My name&apos;s</h1>
-          <h1 className={clsx('h1', 'medium')}>Malik Fajar!</h1>
+          <h2 className={clsx('h1', 'medium')}>Hey, My name&apos;s</h2>
+          <div className={clsx('h1', 'medium')}>Malik Fajar!</div>
         </AppearTitle>
       </div>
 
@@ -69,18 +69,18 @@ function About() {
         <div className={clsx(styles.descWrapperBottom)}>
           {!isMobile ? (
             <AppearTitle key="desktop-descWrapperBottom">
-              <h6 className="h6">A PPLG student hailing from Cimahi, Indonesia.</h6>
-              <h6 className="h6">With a strong eye for design and a dedication to</h6>
-              <h6 className="h6">creating seamless user experiences. I specialize in</h6>
-              <h6 className="h6">bringing web applications to life with clean and efficient</h6>
-              <h6 className="h6">code.</h6>
+              <div className="h6">A PPLG student hailing from Cimahi, Indonesia.</div>
+              <div className="h6">With a strong eye for design and a dedication to</div>
+              <div className="h6">creating seamless user experiences. I specialize in</div>
+              <div className="h6">bringing web applications to life with clean and efficient</div>
+              <div className="h6">code.</div>
             </AppearTitle>
           ) : (
             <AppearTitle key="mobile-descWrapperBottom">
-              <h6 className="h6"> A PPLG student hailing from Cimahi, Indonesia. With a</h6>
-              <h6 className="h6">strong eye for design and a dedication to creating seamless</h6>
-              <h6 className="h6">user experiences. I specialize in bringing web applications to life</h6>
-              <h6 className="h6">with clean and efficient code.</h6>
+              <div className="h6">A PPLG student hailing from Cimahi, Indonesia. With a</div>
+              <div className="h6">strong eye for design and a dedication to creating seamless</div>
+              <div className="h6">user experiences. I specialize in bringing web applications to life</div>
+              <div className="h6">with clean and efficient code.</div>
             </AppearTitle>
           )}
           <div className={clsx(styles.buttonContainer)}>

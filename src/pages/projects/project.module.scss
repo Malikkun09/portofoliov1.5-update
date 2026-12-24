@@ -3,8 +3,11 @@
 .root {
   position: relative;
   padding-top: 0px;
+  background-color: var(--white);
 
   .leftContainer {
+    position: relative;
+    z-index: 2;
     height: 100svh;
     grid-column: 1 / 7;
     box-shadow:
@@ -12,12 +15,16 @@
       0 calc(var(--layout-columns-gap) * 10) 0 0 var(--white);
     @include mobile {
       height: auto;
+      grid-column: 1 / 7;
       box-shadow: 0 0 0 var(--layout-columns-gap) var(--white);
     }
   }
 
   .rightContainer {
+    position: relative;
+    z-index: 1;
     grid-column: 7 / 17;
+    background-color: var(--white);
     @include mobile {
       grid-column: 1 / 7;
     }

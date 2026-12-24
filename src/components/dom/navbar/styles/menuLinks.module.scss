@@ -43,16 +43,18 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    > p {
-      line-height: 0.4;
-      font-size: 1.2vw;
+    > span {
+      line-height: 1;
+      font-size: clamp(14px, 1.2vw, 20px);
     }
     @include mobile {
-      height: 6vw;
-      width: 6vw;
-      > p {
-        line-height: 0.4;
-        font-size: 3.8vw;
+      min-height: 36px;
+      min-width: 36px;
+      height: 8vw;
+      width: 8vw;
+      > span {
+        line-height: 1;
+        font-size: clamp(15px, 3.8vw, 22px);
       }
     }
   }
@@ -63,13 +65,13 @@
   margin-bottom: calc(var(--layout-columns-gap) * 2);
   &::before {
     position: relative;
-    font-size: 2.3vw;
+    font-size: clamp(20px, 2.3vw, 36px);
     line-height: 130%;
     font-weight: 550;
     color: var(--accentColor);
     display: inline-block;
     @include mobile {
-      font-size: 5.9vw;
+      font-size: clamp(20px, 5.9vw, 32px);
       line-height: 140%;
     }
   }
@@ -93,15 +95,17 @@
     }
   }
   &:nth-child(3) {
-    display: none;
-    @include mobile {
-      display: block;
+    display: block;
+    &::before {
+      font-weight: 700;
+      content: 'Direct Contact';
+      margin-bottom: var(--layout-columns-gap);
     }
   }
   &:nth-child(4) {
     &::before {
       font-weight: 700;
-      content: 'Follow me';
+      content: 'Connect';
       margin-bottom: var(--layout-columns-gap);
     }
   }

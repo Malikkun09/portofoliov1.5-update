@@ -13,7 +13,10 @@ function ProjectImages({ project }) {
   const isMobile = useIsMobile();
 
   const renderMediaContainer = useCallback(
-    ({ tag, src, isRight, index, title }) => {
+    ({ tag, src, isRight, index, title, alt }) => {
+      const imageAlt = alt || `${title} interface preview ${index + 1}`;
+      const isFirst = index === 0;
+
       if (tag === 'video') {
         return (
           <div className={styles.videoContainer}>
@@ -24,21 +27,21 @@ function ProjectImages({ project }) {
       if (tag === 'small') {
         return (
           <div style={{ gridColumn: !isMobile ? (!isRight ? '1 / 9' : ' 9 / 17') : !isRight ? '1 / 4' : ' 4 / 7' }} className={styles.imageContainer}>
-            <Image priority sizes="100%" src={src} fill alt={`Image-${title}-${index}`} style={{ objectFit: 'cover' }} />
+            <Image priority={isFirst} sizes="(max-width: 812px) 46vw, 30vw" src={src} fill alt={imageAlt} style={{ objectFit: 'cover' }} />
           </div>
         );
       }
       if (tag === 'big') {
         return (
           <div className={styles.bigContainer}>
-            <Image priority sizes="100%" src={src} fill alt={`Image-${title}-${index}`} style={{ objectFit: 'cover' }} />
+            <Image priority={isFirst} sizes="(max-width: 812px) 92vw, 60vw" src={src} fill alt={imageAlt} style={{ objectFit: 'cover' }} />
           </div>
         );
       }
       if (tag === 'medium') {
         return (
           <div className={styles.mediumContainer}>
-            <Image priority sizes="100%" src={src} fill alt={`Image-${title}-${index}`} style={{ objectFit: 'cover' }} />
+            <Image priority={isFirst} sizes="(max-width: 812px) 92vw, 60vw" src={src} fill alt={imageAlt} style={{ objectFit: 'cover' }} />
           </div>
         );
       }
@@ -48,9 +51,9 @@ function ProjectImages({ project }) {
   );
 
   return (
-    <section className={clsx(styles.root, 'layout-grid-inner')}>
+    <section className={clsx(styles.root, 'layout-grid-inner')} aria-label={`${project.title} gallery`}>
       {project.images.map((image, index) => (
-        <Fragment key={`${project.title}-image-${index}`}>{renderMediaContainer({ ...image, index, title: project.title })}</Fragment>
+        <Fragment key={`${project.id || project.title}-image-${index}`}>{renderMediaContainer({ ...image, index, title: project.title })}</Fragment>
       ))}
     </section>
   );
@@ -58,12 +61,14 @@ function ProjectImages({ project }) {
 
 ProjectImages.propTypes = {
   project: PropTypes.shape({
+    id: PropTypes.string,
     title: PropTypes.string.isRequired,
     images: PropTypes.arrayOf(
       PropTypes.shape({
         tag: PropTypes.string.isRequired,
         src: PropTypes.string.isRequired,
         isRight: PropTypes.bool,
+        alt: PropTypes.string,
       }),
     ).isRequired,
   }).isRequired,

@@ -2,6 +2,7 @@ import AppearByWords from '@src/components/animationComponents/appearByWords/Ind
 import ButtonLink from '@src/components/animationComponents/buttonLink/Index';
 import Image from 'next/image';
 import Link from 'next/link';
+import ProjectNewBadge from '@src/components/dom/ProjectNewBadge';
 import clsx from 'clsx';
 import styles from '@src/pages/projects/components/nextProject/styles/nextProject.module.scss';
 
@@ -9,9 +10,9 @@ function NextProject({ nextProject }) {
   return (
     <>
       <section className={clsx(styles.titleContainer, 'layout-block-inner')}>
-        <h1 className={clsx(styles.title, 'h1')}>
+        <h2 className={clsx(styles.title, 'h1')}>
           <AppearByWords>Next Project</AppearByWords>
-        </h1>
+        </h2>
       </section>
       <section className={clsx(styles.nextRoot, 'layout-block-inner')}>
         <div className={styles.innerContainer}>
@@ -19,21 +20,34 @@ function NextProject({ nextProject }) {
             <div className={styles.projectsWrap}>
               <div className={clsx(styles.container, 'layout-grid-inner')}>
                 <div className={styles.projectsDetails}>
-                  <h6 className={clsx(styles.text, 'h6')}>{nextProject.date}</h6>
-                  <h3 className={clsx(styles.text, 'h3')}>{nextProject.title}</h3>
+                  <div className={styles.metaRow}>
+                    {nextProject.featured ? <span className={styles.featuredBadge}>{nextProject.featuredTag || 'FEATURED'}</span> : null}
+                    <span className={clsx('p-x', styles.metaText)}>
+                      {nextProject.role} · {nextProject.date}
+                    </span>
+                  </div>
+                  <h3 className={clsx(styles.cardTitle, 'h3')}>
+                    <span>{nextProject.title}</span>
+                    {nextProject.isNew ? <ProjectNewBadge /> : null}
+                  </h3>
+                  <p className={clsx('p-l', styles.cardSummary)}>{nextProject.summary}</p>
                   <div className={styles.projectActions}>
                     <ButtonLink compact href={nextProject.link} label="VIEW PROJECT" />
-                    {nextProject.liveLink ? <ButtonLink compact target href={nextProject.liveLink} label="LIVE SITE" /> : null}
+                    {nextProject.demoUrl && nextProject.demoUrl !== nextProject.link ? (
+                      <ButtonLink compact target={!nextProject.isInternalDemo} href={nextProject.demoUrl} label={nextProject.demoLabel || 'LIVE DEMO'} />
+                    ) : null}
+                    {nextProject.repoUrl ? <ButtonLink compact target href={nextProject.repoUrl} label={nextProject.repoLabel || 'SOURCE CODE'} /> : null}
+                    {!nextProject.demoUrl && nextProject.demoStatus ? <span className={clsx('p-xs', styles.statusPill)}>{nextProject.demoStatus}</span> : null}
                   </div>
                 </div>
-                <Link aria-label={`View ${nextProject.title}`} scroll={false} href={nextProject.link} className={styles.imageContainer}>
-                  <Image priority sizes="100%" src={nextProject.img} fill alt={nextProject.title} style={{ objectFit: 'cover' }} />
+                <Link aria-label={`View ${nextProject.title} case study`} scroll={false} href={nextProject.link} className={styles.imageContainer}>
+                  <Image sizes="(max-width: 812px) 92vw, 48vw" src={nextProject.img} fill alt={`${nextProject.title} interface preview`} style={{ objectFit: 'cover' }} />
                 </Link>
               </div>
             </div>
 
-            <div className={styles.canvas}>
-              <Image priority sizes="100%" src={nextProject.img} fill alt={nextProject.title} style={{ objectFit: 'cover' }} />
+            <div className={styles.canvas} aria-hidden="true">
+              <Image sizes="100vw" src={nextProject.img} fill alt="" style={{ objectFit: 'cover' }} />
             </div>
           </article>
         </div>
@@ -41,4 +55,5 @@ function NextProject({ nextProject }) {
     </>
   );
 }
+
 export default NextProject;

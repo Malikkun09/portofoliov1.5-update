@@ -50,9 +50,9 @@ function Clients() {
 
   return (
     <section ref={rootRef} className={clsx(styles.root, 'layout-grid-inner')}>
-      <h1 className={clsx(styles.sectionTitle, 'h1')}>
+      <h2 className={clsx(styles.sectionTitle, 'h1')}>
         <AppearByWords>Journey</AppearByWords>
-      </h1>
+      </h2>
       {isMobile ? <div className={styles.mobileEmpty} /> : null}
       {isMobile ? (
         <div className={styles.mobileCount}>
@@ -65,13 +65,14 @@ function Clients() {
         }}
         className={styles.first}
       >
+        {/* [CEK MANUAL]: Tekstur 3D lanyard di public/model/Tagcompany1..3.png & Bandcompany1..3.png masih berisi gambar blur bawaan template lama. */}
         <Badge name="company1" />
       </div>
       {isMobile ? <div className={styles.mobileEmptySecond} /> : null}
       {isMobile ? (
         <div className={styles.textMobile}>
           <AppearTitle>
-            <h4 className={clsx('h4', 'bold')}>PKL Inventaris</h4>
+            <h3 className={clsx('h4', 'bold')}>PKL Inventaris</h3>
           </AppearTitle>
           <AppearTitle>
             <div className="p-l">Built Sistem Inventaris Barang for PKL:</div>
@@ -95,10 +96,10 @@ function Clients() {
             className={styles.firstText}
           >
             <AppearTitle>
-              <h6 className="h6">2026</h6>
+              <div className="h6">2026</div>
             </AppearTitle>
             <AppearTitle>
-              <h4 className={clsx('h4', 'bold', styles.title)}>PKL Inventaris</h4>
+              <h3 className={clsx('h4', 'bold', styles.title)}>PKL Inventaris</h3>
             </AppearTitle>
             <AppearTitle>
               <div className="p-l">Built Sistem Inventaris Barang for PKL:</div>
@@ -132,7 +133,7 @@ function Clients() {
       {isMobile ? (
         <div className={styles.textMobile}>
           <AppearTitle>
-            <h4 className={clsx('h4', 'bold')}>Coding Camp</h4>
+            <h3 className={clsx('h4', 'bold')}>Coding Camp</h3>
           </AppearTitle>
           <AppearTitle>
             <div className="p-l">Full-stack web track at Coding Camp 2026</div>
@@ -140,7 +141,7 @@ function Clients() {
             <div className="p-l">project KerjaIn / SkillMatch: a platform that</div>
             <div className="p-l">helps SMK students find internships, jobs,</div>
             <div className="p-l">and career information. Theme: Future-</div>
-            <div className="p-l">Ready Work & Economy. I left with React,</div>
+            <div className="p-l">Ready Work &amp; Economy. I left with React,</div>
             <div className="p-l">backend JavaScript, and a habit of finishing</div>
             <div className="p-l">what I start.</div>
           </AppearTitle>
@@ -155,10 +156,10 @@ function Clients() {
             className={styles.secondText}
           >
             <AppearTitle>
-              <h6 className="h6">2026</h6>
+              <div className="h6">2026</div>
             </AppearTitle>
             <AppearTitle>
-              <h4 className={clsx('h4', 'bold', styles.title)}>Coding Camp</h4>
+              <h3 className={clsx('h4', 'bold', styles.title)}>Coding Camp</h3>
             </AppearTitle>
             <AppearTitle>
               <div className="p-l">Full-stack web track at Coding Camp 2026</div>
@@ -166,7 +167,7 @@ function Clients() {
               <div className="p-l">project KerjaIn / SkillMatch: a platform that</div>
               <div className="p-l">helps SMK students find internships, jobs,</div>
               <div className="p-l">and career information. Theme: Future-</div>
-              <div className="p-l">Ready Work & Economy. I left with React,</div>
+              <div className="p-l">Ready Work &amp; Economy. I left with React,</div>
               <div className="p-l">backend JavaScript, and a habit of finishing</div>
               <div className="p-l">what I start.</div>
             </AppearTitle>
@@ -192,7 +193,7 @@ function Clients() {
       {isMobile ? (
         <div className={styles.textMobile}>
           <AppearTitle>
-            <h4 className={clsx('h4', 'bold')}>SMK Fithrah Insani</h4>
+            <h3 className={clsx('h4', 'bold')}>SMK Fithrah Insani</h3>
           </AppearTitle>
           <AppearTitle>
             <div className="p-l">Started the PPLG program at SMK</div>
@@ -216,10 +217,10 @@ function Clients() {
             className={styles.thirdText}
           >
             <AppearTitle>
-              <h6 className="h6">2024</h6>
+              <div className="h6">2024</div>
             </AppearTitle>
             <AppearTitle>
-              <h4 className={clsx('h4', 'bold', styles.title)}>SMK Fithrah Insani</h4>
+              <h3 className={clsx('h4', 'bold', styles.title)}>SMK Fithrah Insani</h3>
             </AppearTitle>
             <AppearTitle>
               <div className="p-l">Started the PPLG program at SMK</div>

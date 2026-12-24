@@ -38,17 +38,33 @@ function Navbar() {
     }
   }, [router.pathname, scrollToPosition]);
 
+  const goToContact = useCallback(() => {
+    const contactEl = document?.getElementById('contact');
+    const mainElement = document?.querySelector('main');
+    if (contactEl && lenis && mainElement) {
+      scrollToPosition(mainElement.scrollHeight);
+      return;
+    }
+    if (contactEl) {
+      contactEl.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    window.open(profile.whatsappHref, '_blank', 'noopener,noreferrer');
+  }, [lenis, scrollToPosition]);
+
+  const isChatbot = router.pathname === '/projects/chatbot' || router.pathname === '/projects/chat';
+
   return (
     <>
       <MenuLinks />
 
       <header className={styles.root} role="banner">
         <div className={styles.innerHeader}>
-          <Link onClick={goToTop} aria-label="Go home" scroll={false} href="/">
-            <h4 className={clsx('bold', 'h4')}>{profile.brand}</h4>
+          <Link onClick={goToTop} aria-label="Go to homepage" scroll={false} href="/" className={styles.brandLink}>
+            <span className={clsx('bold', 'h4')}>{profile.brand}</span>
           </Link>
 
-          <nav className={styles.pageNav} aria-label="Pages">
+          <nav className={styles.pageNav} aria-label="Primary navigation">
             <Link scroll={false} href="/" className={router.pathname === '/' ? styles.active : undefined}>
               Home
             </Link>
@@ -58,10 +74,19 @@ function Navbar() {
             <Link scroll={false} href="/projects" className={router.pathname.startsWith('/projects') ? styles.active : undefined}>
               Projects
             </Link>
+            {!isChatbot ? (
+              <button type="button" onClick={goToContact} className={styles.navButton}>
+                Contact
+              </button>
+            ) : (
+              <a href={profile.whatsappHref} target="_blank" rel="noopener noreferrer">
+                Contact
+              </a>
+            )}
           </nav>
 
           <div className={styles.rightContainer}>
-            {!isMobile && <ButtonLink href={profile.contactHref} label="GET IN TOUCH" target />}
+            {!isMobile && <ButtonLink href={profile.whatsappHref} label="WHATSAPP" target />}
             <MenuButton />
           </div>
         </div>

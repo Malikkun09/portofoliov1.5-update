@@ -1,7 +1,7 @@
 {
-  "name": "Malik Fajar — Portfolio",
-  "short_name": "Malik — Portfolio",
-  "description": "PPLG student at SMK Informatika Fithrah Insani. I build websites, interfaces, and experiments.",
+  "name": "Malik Fajar — Web Developer & Portfolio",
+  "short_name": "Malik Fajar",
+  "description": "Portfolio of Muhammad Malik Fajar (Cimahi, Indonesia). Business profile websites, Laravel inventory & CRUD systems, and interactive React/Next.js web interfaces.",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",

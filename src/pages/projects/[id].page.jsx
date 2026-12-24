@@ -39,18 +39,20 @@ function Page({ id }) {
 
   useIsomorphicLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      if (!isLoading && !isMobile) {
-        ScrollTrigger.create({
-          id: 'project',
-          trigger: rightContainerRef.current,
-          start: 'top top',
-          end: 'bottom bottom',
-          pin: leftContainerRef.current,
-          scrub: true,
-          scroller: document?.querySelector('main'),
-          invalidateOnRefresh: true,
-          pinSpacing: false,
-        });
+      if (!isLoading && !isMobile && rightContainerRef.current && leftContainerRef.current) {
+        if (rightContainerRef.current.offsetHeight > leftContainerRef.current.offsetHeight + 24) {
+          ScrollTrigger.create({
+            id: 'project',
+            trigger: rightContainerRef.current,
+            start: 'top top',
+            end: 'bottom bottom',
+            pin: leftContainerRef.current,
+            scrub: true,
+            scroller: document?.querySelector('main'),
+            invalidateOnRefresh: true,
+            pinSpacing: false,
+          });
+        }
       }
     });
 
@@ -58,7 +60,7 @@ function Page({ id }) {
       ctx.kill();
       ScrollTrigger.getById('project')?.kill();
     };
-  }, [isMobile, isLoading, windowSize.width]);
+  }, [isMobile, isLoading, windowSize.width, currentProject]);
 
   useEffect(() => {
     if (currentProject) {
@@ -80,9 +82,9 @@ function Page({ id }) {
 
   const seo = useMemo(
     () => ({
-      title: `Malik Fajar — ${currentProject.title}`,
-      description: `Look at ${currentProject.title}, a ${currentProject.date} project by Muhammad Malik Fajar — ${currentProject.company}.`,
-      keywords: [`${currentProject.title} project`, `${currentProject.title} development`, `Malik Fajar ${currentProject.title}`, `Frontend ${currentProject.title}`, 'Malik Fajar portfolio'],
+      title: `${currentProject.title} — Malik Fajar`,
+      description: currentProject.summary || `${currentProject.title} (${currentProject.date}) by Muhammad Malik Fajar — ${currentProject.role}.`,
+      keywords: [currentProject.title, ...currentProject.stack, currentProject.company, 'Malik Fajar Portfolio'],
     }),
     [currentProject],
   );
@@ -104,9 +106,7 @@ function Page({ id }) {
 }
 
 export async function getStaticPaths() {
-  const paths = projects
-    .filter((project) => project.id !== 'chatbot')
-    .map((project) => ({ params: { id: project.id } }));
+  const paths = projects.filter((project) => project.id !== 'chatbot').map((project) => ({ params: { id: project.id } }));
   return { paths, fallback: false };
 }
 

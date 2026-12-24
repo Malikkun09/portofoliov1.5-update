@@ -1,9 +1,11 @@
 import { gsap } from 'gsap';
+import useIsMobile from '@src/hooks/useIsMobile';
 import { useIsomorphicLayoutEffect } from '@src/hooks/useIsomorphicLayoutEffect';
 import { useWindowSize } from '@darkroom.engineering/hamo';
 
 const useProjectStackAnimation = ({ isLoading, canvasRefs, detailRefs }) => {
   const windowSize = useWindowSize();
+  const isMobile = useIsMobile();
 
   useIsomorphicLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -11,6 +13,13 @@ const useProjectStackAnimation = ({ isLoading, canvasRefs, detailRefs }) => {
 
       const canvases = canvasRefs.current.filter(Boolean);
       const details = detailRefs.current.filter(Boolean);
+
+      if (isMobile) {
+        canvases.forEach((canvas) => gsap.set(canvas, { clearProps: 'transform,opacity' }));
+        details.forEach((detail) => gsap.set(detail, { clearProps: 'transform,opacity,visibility' }));
+        return;
+      }
+
       const scroller = document?.querySelector('main');
 
       canvases.forEach((canvas, index) => {
@@ -47,7 +56,7 @@ const useProjectStackAnimation = ({ isLoading, canvasRefs, detailRefs }) => {
     });
 
     return () => ctx.kill();
-  }, [isLoading, windowSize.height, windowSize.width]);
+  }, [isLoading, isMobile, windowSize.height, windowSize.width]);
 };
 
 export default useProjectStackAnimation;

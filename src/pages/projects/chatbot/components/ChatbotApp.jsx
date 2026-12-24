@@ -32,20 +32,20 @@ const NEAR_BOTTOM_PX = 120;
 const SUGGESTIONS = [
   {
     id: 'photo',
-    label: 'Jelaskan foto',
-    prompt: 'Jelaskan gambar yang saya lampirkan.',
+    label: 'Describe a photo',
+    prompt: 'Describe the image I attached.',
     attach: true,
   },
   {
     id: 'file',
-    label: 'Ringkas file',
-    prompt: 'Ringkas isi file yang saya lampirkan.',
+    label: 'Summarize a file',
+    prompt: 'Summarize the file I attached.',
     attach: true,
   },
   {
     id: 'ask',
-    label: 'Tanya apa saja',
-    prompt: 'Halo — bantu aku pikirin ide proyek.',
+    label: 'Brainstorm a project',
+    prompt: 'Hi — help me brainstorm a clean web project idea.',
     attach: false,
   },
 ];
@@ -474,8 +474,8 @@ function ChatbotApp() {
       <div ref={stageRef} className={clsx(styles.stage, isEmpty && styles.stageEmpty)} aria-live="polite" data-lenis-prevent>
         {isEmpty ? (
           <div className={styles.emptyState}>
-            <h2 className={styles.emptyTitle}>Ada yang bisa dibantu?</h2>
-            <p className={styles.emptyHint}>Ask anything — text, images, video, or files. No login.</p>
+            <h2 className={styles.emptyTitle}>How can I help?</h2>
+            <p className={styles.emptyHint}>Ask anything — text, images, video, or files. No login required.</p>
           </div>
         ) : (
           <div className={styles.thread}>
@@ -596,7 +596,7 @@ function ChatbotApp() {
                   handleSend();
                 }
               }}
-              placeholder="Tanya apa saja..."
+              placeholder="Ask anything..."
               rows={1}
               disabled={isStreaming}
               aria-label="Message"
@@ -607,7 +607,7 @@ function ChatbotApp() {
           </form>
 
           <p className={styles.caption}>
-            Media auto-hapus {purgeMinutes} menit
+            Media auto-clears after {purgeMinutes} min
             {mediaExpiryAt ? ` · ~${expiryCountdown} min left` : ''} · session only
           </p>
         </div>

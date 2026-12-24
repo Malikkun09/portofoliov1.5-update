@@ -1,12 +1,15 @@
+import profile from '@src/constants/profile';
+
 const footerLinks = [
   {
-    title: 'Github',
-    href: 'https://github.com/Malikkun09',
+    title: 'GitHub',
+    href: profile.githubHref,
   },
   {
     title: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/muhammad-malik-fajar-el-syarif-05773a392',
+    href: profile.linkedinHref,
   },
+  // [CEK MANUAL]: Link berikut sudah ada di repo sebelumnya, tetapi tidak tercantum di daftar kontak resmi terbaru. Pastikan masih aktif atau hapus jika tidak dipakai.
   {
     title: 'Instagram',
     href: 'https://instagram.com/malikajasih',
@@ -16,4 +19,5 @@ const footerLinks = [
     href: 'https://dev.to/malikkun09',
   },
 ];
+
 export default footerLinks;

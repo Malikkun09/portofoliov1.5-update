@@ -2,7 +2,7 @@
 
 .root {
   position: relative;
-  background-color: transparent;
+  background-color: var(--white);
 
   padding-top: calc(var(--layout-columns-gap) * 6);
   border-radius: var(--layout-columns-gap);

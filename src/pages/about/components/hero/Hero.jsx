@@ -47,12 +47,12 @@ function Hero() {
 
   return (
     <section ref={rootRef} className={clsx(styles.root, 'layout-block-inner')}>
-      <header className={styles.titleContainer}>
-        <h2 className={clsx(styles.title, 'h2')}>Creating pixel-perfect interfaces from idea to deployment.</h2>
-      </header>
+      <div className={styles.titleContainer}>
+        <h1 className={clsx(styles.title, 'h2')}>Creating pixel-perfect interfaces from idea to deployment.</h1>
+      </div>
       <div className={styles.wrapper}>
         <div ref={heroImageRef} className={styles.imageContainer}>
-          <Image priority quality={100} src="/giats/back.webp" sizes="100%" fill alt="Malik Fajar" style={{ objectFit: 'cover' }} />
+          <Image priority quality={90} src="/giats/back.webp" sizes="100vw" fill alt="Portrait background of Muhammad Malik Fajar" style={{ objectFit: 'cover' }} />
         </div>
       </div>
     </section>

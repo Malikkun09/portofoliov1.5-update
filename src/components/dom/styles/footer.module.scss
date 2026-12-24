@@ -71,28 +71,71 @@
     }
   }
 
-  .emailContaineer {
+  .contactContainer {
     @include mobile {
       grid-column: 1 / 7;
       padding-top: var(--layout-columns-gap);
+      width: 100%;
     }
 
     padding-top: calc(var(--layout-columns-gap) * 4);
-    width: min-content;
+    width: 100%;
+    max-width: 100%;
     grid-column: 9 / 17;
     .workWithMe {
       color: var(--white);
+      margin: 0;
+    }
+    .contactHint {
+      color: var(--white);
+      opacity: 0.78;
+      margin: calc(var(--layout-columns-gap) * 0.5) 0 calc(var(--layout-columns-gap) * 0.9);
+      max-width: 44ch;
+    }
+    .contactLinks {
+      display: flex;
+      flex-direction: column;
+      gap: calc(var(--layout-columns-gap) * 0.85);
+    }
+    .contactRow {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.2rem;
+      max-width: 100%;
+    }
+    .contactChannel {
+      color: var(--white);
+      opacity: 0.65;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
     }
     .link {
       color: var(--white);
-      font-size: 2.5vw;
-      line-height: 4.1vw;
       position: relative;
-      white-space: nowrap;
-
+      display: inline-block;
+      max-width: 100%;
+      overflow: hidden;
+      padding-bottom: 0.35em;
       cursor: pointer;
-      .email {
+
+      a {
+        text-decoration: none;
+        display: inline-block;
+        max-width: 100%;
+      }
+
+      .contactValue {
         color: var(--white);
+        display: inline-block;
+        line-height: 1.25;
+      }
+
+      .emailValue {
+        word-break: break-word;
+        @include mobile {
+          font-size: clamp(16px, 4.4vw, 24px);
+        }
       }
     }
     .link::before,
@@ -106,12 +149,6 @@
     }
     .link::before {
       content: '';
-      /* show by default */
-    }
-    .link:hover path {
-      // stroke-dashoffset: 0;
-      // transition-timing-function: cubic-bezier(0.8, 1, 0.7, 1);
-      // transition-duration: 0.3s;
     }
     .link:hover .linkGraphic {
       transform: translate3d(-65.5%, 0, 0);
@@ -123,7 +160,8 @@
       fill: none;
       stroke: var(--white);
       bottom: 0;
-      stroke-width: 0.03em;
+      stroke-width: 0.04em;
+      height: 1.2em;
       transition: transform 0.7s;
       transition-timing-function: cubic-bezier(0, 0.25, 0.5, 1);
     }

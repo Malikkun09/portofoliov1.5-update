@@ -1,5 +1,4 @@
 import AppearTitle from '@src/components/animationComponents/appearTitle/Index';
-import Link from 'next/link';
 import LinkText from '@src/components/animationComponents/linkText/Index';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 import clsx from 'clsx';
@@ -67,10 +66,10 @@ function Footer() {
   }, [isLoading, windowSize.height]);
 
   return (
-    <section ref={footerRef} className={clsx(styles.root, 'layout-grid-inner')} role="contentinfo">
+    <section id="contact" ref={footerRef} className={clsx(styles.root, 'layout-grid-inner')} role="contentinfo" aria-label="Contact and site footer">
       <div style={{ gridColumn: isMobile ? '1 / 3' : '1 / 5' }} className={styles.linksContainer}>
         <AppearTitle isFooter>
-          <h6 className={clsx(styles.title, 'h6')}>Sitemap</h6>
+          <p className={clsx(styles.title, 'h6')}>Sitemap</p>
           {menuLinks.slice(0, -1).map((link) => (
             <div key={link.title} className={styles.linkTextContainer}>
               <LinkText className={styles.linkText} title={link.title} href={link.href}>
@@ -82,7 +81,7 @@ function Footer() {
       </div>
       <div style={{ gridColumn: isMobile ? '3 / 7' : '5 / 9' }} className={styles.linksContainer}>
         <AppearTitle isFooter>
-          <h6 className={clsx(styles.title, 'h6')}>Follow me</h6>
+          <p className={clsx(styles.title, 'h6')}>Connect</p>
           {footerLinks.map((link) => (
             <div key={link.title} className={styles.linkTextContainer}>
               <LinkText target className={styles.linkText} title={link.title} href={link.href}>
@@ -92,18 +91,32 @@ function Footer() {
           ))}
         </AppearTitle>
       </div>
-      <div className={styles.emailContaineer}>
+      <div className={styles.contactContainer}>
         <AppearTitle isFooter>
-          <h4 className={clsx(styles.workWithMe, 'h4')}>Work With Me:</h4>
-          <div>
-            <div className={styles.link}>
-              <Link aria-label="Send WhatsApp" scroll={false} href={profile.contactHref} target="_blank" rel="noopener noreferrer">
-                <h4 className={clsx(styles.email, 'h4')}>{profile.contactLabel}</h4>
-              </Link>
-              {/* class="link__graphic link__graphic--slide" */}
-              <svg className={clsx(styles.linkGraphic)} width="300%" height="100%" viewBox="0 0 1200 60" preserveAspectRatio="none">
-                <path d="M0,56.5c0,0,298.666,0,399.333,0C448.336,56.5,513.994,46,597,46c77.327,0,135,10.5,200.999,10.5c95.996,0,402.001,0,402.001,0" />
-              </svg>
+          <h2 className={clsx(styles.workWithMe, 'h4')}>Work With Me:</h2>
+          <p className={clsx('p', styles.contactHint)}>Quick chat for business websites, catalogs, simple stock systems, or internship opportunities.</p>
+          <div className={styles.contactLinks}>
+            <div className={styles.contactRow}>
+              <span className={clsx('p-x', styles.contactChannel)}>WhatsApp</span>
+              <div className={styles.link}>
+                <a aria-label={`Chat on WhatsApp ${profile.whatsappNumber}`} href={profile.whatsappHref} target="_blank" rel="noopener noreferrer">
+                  <span className={clsx(styles.contactValue, 'h4')}>{profile.whatsappNumber}</span>
+                </a>
+                <svg className={clsx(styles.linkGraphic)} width="300%" height="100%" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0,56.5c0,0,298.666,0,399.333,0C448.336,56.5,513.994,46,597,46c77.327,0,135,10.5,200.999,10.5c95.996,0,402.001,0,402.001,0" />
+                </svg>
+              </div>
+            </div>
+            <div className={styles.contactRow}>
+              <span className={clsx('p-x', styles.contactChannel)}>Email</span>
+              <div className={styles.link}>
+                <a aria-label={`Send email to ${profile.email}`} href={profile.emailHref}>
+                  <span className={clsx(styles.contactValue, styles.emailValue, 'h5')}>{profile.email}</span>
+                </a>
+                <svg className={clsx(styles.linkGraphic)} width="300%" height="100%" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0,56.5c0,0,298.666,0,399.333,0C448.336,56.5,513.994,46,597,46c77.327,0,135,10.5,200.999,10.5c95.996,0,402.001,0,402.001,0" />
+                </svg>
+              </div>
             </div>
           </div>
         </AppearTitle>
@@ -111,7 +124,7 @@ function Footer() {
 
       <div className={styles.middleContainer} style={{ gridColumn: '1 / 9' }}>
         <AppearTitle isFooter>
-          <div className="p-x">Based in Cimahi, Indonesia</div>
+          <div className="p-x">Based in {profile.location}</div>
           <div className={clsx('p-x', styles.middleText)}>
             Current Time: <Time />
           </div>
@@ -121,18 +134,18 @@ function Footer() {
       <div className={styles.middleContainer} style={{ gridColumn: '9 / 13' }}>
         <AppearTitle isFooter>
           <div className="p-x">Availability</div>
-          <div className={clsx('p-x', styles.middleText)}>Open for internships and limited projects</div>
+          <div className={clsx('p-x', styles.middleText)}>{profile.availability}</div>
         </AppearTitle>
       </div>
       <div className={styles.middleContainer} style={{ gridColumn: '13 / 17', textAlign: isMobile ? 'left' : 'right' }}>
         <AppearTitle isFooter>
-          <div className="p-x">© 2026 · Muhammad Malik Fajar</div>
+          <div className="p-x">© 2026 · {profile.shortFullName}</div>
           <div className={clsx('p-x', styles.middleText)}>All Rights Reserved</div>
         </AppearTitle>
       </div>
 
-      <div className={styles.giats}>
-        <span>MALIK</span>
+      <div className={styles.giats} aria-hidden="true">
+        <span>{profile.brand}</span>
       </div>
       <div className={styles.goToTop}>
         <GoTop />
